@@ -63,7 +63,7 @@ export const CONFIG: Config = {
     avatar: '/images/headshot.jpeg',
     avatarObjectPosition: '28% 38%',
     title: '',
-    siteUrl: 'https://vinayb.dev',
+    siteUrl: 'https://vinaybhagavath.github.io/personal-site',
     socials: [
         {
             name: 'GitHub',
