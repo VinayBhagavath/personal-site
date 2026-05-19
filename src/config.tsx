@@ -1,4 +1,5 @@
 import { Icons } from '@/components/icons'
+import { withBasePath } from '@/lib/paths'
 import type { ReactNode } from 'react'
 
 /** Swap in your URLs here */
@@ -60,7 +61,7 @@ type Config = {
 export const CONFIG: Config = {
     name: 'Vinayak Bhagavath',
     location: 'Los Altos, CA / Madison, WI',
-    avatar: '/images/headshot.jpeg',
+    avatar: withBasePath('/images/headshot.jpeg'),
     avatarObjectPosition: '28% 38%',
     title: '',
     siteUrl: 'https://vinaybhagavath.github.io/personal-site',

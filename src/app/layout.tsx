@@ -1,6 +1,7 @@
 import { SiteDecor } from '@/components/site-decor'
 import { ThemeProvider } from '@/components/theme-provider'
 import { CONFIG } from '@/config'
+import { withBasePath } from '@/lib/paths'
 import { cn } from '@/lib/utils'
 import type { Metadata } from 'next'
 import { Inter as FontSans } from 'next/font/google'
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
     },
     description: CONFIG.descriptionRaw,
     icons: {
-        icon: '/icon.jpeg',
-        apple: '/icon.jpeg',
+        icon: withBasePath('/icon.jpeg'),
+        apple: withBasePath('/icon.jpeg'),
     },
 }
 
