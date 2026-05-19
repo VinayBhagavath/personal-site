@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Cognition-inspired warm canvas — https://cognition.ai/blog (#f7f6f5) */
+        --background: 40 9% 96%;
+        --foreground: 0 0% 10%;
+
+        --card: 40 14% 98%;
+        --card-foreground: 0 0% 10%;
+
+        --popover: 40 14% 98%;
+        --popover-foreground: 0 0% 10%;
+
+        --primary: 0 0% 10%;
+        --primary-foreground: 40 9% 96%;
+
+        --secondary: 220 25% 96%;
+        --secondary-foreground: 0 0% 10%;
+
+        --muted: 40 10% 94%;
+        --muted-foreground: 220 5% 40%;
+
+        --accent: 220 25% 96%;
+        --accent-foreground: 0 0% 10%;
+
+        --accent-primary: 215 13% 18%;
+        --accent-secondary: 220 8% 45%;
+
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+
+        --border: 40 8% 88%;
+        --input: 40 10% 92%;
+        --ring: 220 8% 45%;
+
+        --radius: 0.5rem;
+
+        --chart-1: 359 2% 10%;
+        --chart-2: 240 1% 26%;
+        --chart-3: 240 1% 42%;
+        --chart-4: 240 1% 58%;
+        --chart-5: 240 2% 74%;
+
+        /* Cognition accent — https://cognition.ai/ (--color-accent: #2200ff) */
+        --cognition-accent: 244 100% 50%;
+    }
+
+    .dark {
+        /* Deep blue-black background */
+        --background: 220 15% 8%;
+        --foreground: 210 20% 98%;
+
+        /* Elevated card surface */
+        --card: 220 15% 11%;
+        --card-foreground: 210 20% 98%;
+
+        --popover: 220 15% 11%;
+        --popover-foreground: 210 20% 98%;
+
+        --primary: 210 20% 98%;
+        --primary-foreground: 220 15% 8%;
+
+        --secondary: 220 15% 14%;
+        --secondary-foreground: 210 20% 98%;
+
+        --muted: 220 15% 16%;
+        --muted-foreground: 215 15% 70%;
+
+        --accent: 220 15% 14%;
+        --accent-foreground: 210 20% 98%;
+
+        /* Accent colors - neutral ink */
+        --accent-primary: 210 8% 82%;
+        --accent-secondary: 215 8% 72%;
+
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 20% 98%;
+
+        --border: 220 15% 18%;
+        --input: 220 15% 18%;
+        --ring: 210 8% 72%;
+
+        --chart-1: 359 2% 90%;
+        --chart-2: 240 1% 74%;
+        --chart-3: 240 1% 58%;
+        --chart-4: 240 1% 42%;
+        --chart-5: 240 2% 26%;
+
+        --cognition-accent: 244 100% 50%;
+    }
+}
+
+@layer base {
+    html {
+        scrollbar-gutter: stable;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        background-image:
+            radial-gradient(
+                ellipse 100% 70% at 50% -25%,
+                hsl(220 35% 97% / 0.85),
+                transparent 55%
+            ),
+            radial-gradient(
+                ellipse 70% 50% at 100% 0%,
+                hsl(40 18% 93% / 0.6),
+                transparent 50%
+            ),
+            radial-gradient(
+                ellipse 60% 45% at 0% 100%,
+                hsl(220 20% 95% / 0.5),
+                transparent 45%
+            );
+        background-attachment: fixed;
+    }
+
+    .dark body {
+        background-image:
+            radial-gradient(
+                ellipse 100% 70% at 50% -25%,
+                hsl(244 40% 18% / 0.35),
+                transparent 55%
+            ),
+            radial-gradient(
+                ellipse 70% 50% at 100% 0%,
+                hsl(220 20% 14% / 0.4),
+                transparent 50%
+            ),
+            radial-gradient(
+                ellipse 60% 45% at 0% 100%,
+                hsl(244 30% 12% / 0.3),
+                transparent 45%
+            );
+    }
+
+    /* Cognition-style decorative grid (https://cognition.ai/blog) */
+    .site-decor {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .site-decor__mesh {
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(
+                to right,
+                hsl(var(--border) / 0.18) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                hsl(var(--border) / 0.1) 1px,
+                transparent 1px
+            );
+        background-size: 5rem 6.25rem;
+        mask-image: linear-gradient(
+            to bottom,
+            #000 0%,
+            #000 75%,
+            transparent 100%
+        );
+    }
+
+    .site-decor__column {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: min(36rem, calc(100vw - 2rem));
+        transform: translateX(-50%);
+        border-left: 1px solid hsl(var(--border) / 0.22);
+        border-right: 1px solid hsl(var(--border) / 0.22);
+    }
+
+    .site-decor__tick {
+        position: absolute;
+        width: 2px;
+        background: hsl(var(--cognition-accent) / 0.85);
+    }
+
+    .site-decor__fade {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: min(28vh, 400px);
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            hsl(var(--background))
+        );
+    }
+
+    .section-label {
+        color: hsl(var(--cognition-accent));
+    }
+
+    /* Selection color with accent */
+    ::selection {
+        background: hsl(var(--accent-primary) / 0.18);
+        color: hsl(var(--foreground));
+    }
+}
+
+@layer utilities {
+    /* Glass morphism utility */
+    .glass {
+        background: hsl(var(--card) / 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid hsl(var(--foreground) / 0.06);
+    }
+
+    .dark .glass {
+        background: hsl(var(--card) / 0.5);
+        border: 1px solid hsl(var(--foreground) / 0.08);
+    }
+
+    /* Gradient text utility */
+    .text-gradient {
+        background: linear-gradient(
+            135deg,
+            hsl(var(--foreground)) 0%,
+            hsl(var(--accent-secondary)) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Glow effect utilities */
+    .glow-sm {
+        box-shadow: 0 0 20px -5px hsl(var(--accent-primary) / 0.16);
+    }
+
+    .glow-md {
+        box-shadow: 0 0 40px -10px hsl(var(--accent-primary) / 0.22);
+    }
+
+    /* Smooth transition utility */
+    .transition-smooth {
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Text shimmer hover effect */
+    .text-shimmer {
+        background: linear-gradient(
+            120deg,
+            hsl(var(--foreground)) 0%,
+            hsl(var(--foreground)) 38%,
+            hsl(var(--accent-secondary)) 50%,
+            hsl(var(--foreground)) 62%,
+            hsl(var(--foreground)) 100%
+        );
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .text-shimmer:hover {
+        background-position: 0 0;
+    }
+
+    /* Shimmer + Cognition blue (#2200ff) — glint sweeps across letterforms only */
+    .text-shimmer-cognition {
+        display: inline;
+        width: fit-content;
+        background-image: linear-gradient(
+            120deg,
+            #2200ff 0%,
+            #4466ff 12%,
+            #99b8ff 28%,
+            #ddeeff 33%,
+            hsl(var(--foreground)) 42%,
+            hsl(var(--foreground)) 58%,
+            hsl(var(--accent-secondary)) 68%,
+            hsl(var(--foreground)) 82%,
+            hsl(var(--foreground)) 100%
+        );
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .text-shimmer-cognition:hover {
+        background-position: 0 0;
+    }
+
+    /* Avatar lightbox — site visible behind a light grey overlay */
+    .avatar-lightbox {
+        background: rgb(0 0 0 / 0.12);
+        animation: lightbox-backdrop-in 0.25s ease-out;
+    }
+
+    .avatar-lightbox-image {
+        animation: lightbox-image-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes lightbox-backdrop-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes lightbox-image-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
