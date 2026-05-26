@@ -1,6 +1,7 @@
 import {
     ArrowUpRight,
     ExternalLink,
+    FileText,
     LucideProps,
     Star,
     Sun,
@@ -140,6 +141,7 @@ export const Icons = {
         </svg>
     ),
     externalLink: ExternalLink,
+    resume: FileText,
     react: (props: LucideProps) => (
         <svg
             xmlns='http://www.w3.org/2000/svg'

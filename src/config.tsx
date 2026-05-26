@@ -8,15 +8,46 @@ const BIO_LINKS = {
     learning: 'https://arxiv.org/pdf/2504.03515',
 }
 
-function BioLink({ href, children }: { href: string; children: ReactNode }) {
+function BioLink({
+    href,
+    children,
+    className = 'hover:text-foreground',
+}: {
+    href: string
+    children: ReactNode
+    className?: string
+}) {
     return (
         <a
             href={href}
             target='_blank'
             rel='noopener noreferrer'
-            className='underline underline-offset-2 transition-colors hover:text-foreground'
+            className={`inline-block underline underline-offset-2 transition-all duration-200 ${className}`}
         >
             {children}
+        </a>
+    )
+}
+
+function BioWaveLink({ href, text }: { href: string; text: string }) {
+    return (
+        <a
+            href={href}
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label={text}
+            className='bio-wave-link inline-block underline underline-offset-2 transition-colors duration-200'
+        >
+            {text.split('').map((letter, index) => (
+                <span
+                    key={`${letter}-${index}`}
+                    aria-hidden='true'
+                    className='bio-wave-letter inline-block'
+                    style={{ animationDelay: `${index * 45}ms` }}
+                >
+                    {letter}
+                </span>
+            ))}
         </a>
     )
 }
@@ -77,17 +108,21 @@ export const CONFIG: Config = {
             icon: 'linkedin',
         },
         {
-            name: 'Email',
+            name: 'bhagavathvinay@gmail.com',
             url: 'mailto:bhagavathvinay@gmail.com',
             icon: 'email',
+        },
+        {
+            name: 'Resume',
+            url: '/resume.pdf',
+            icon: 'resume',
         },
     ],
     description: (
         <>
             CS and DS student @{' '}
-            <BioLink href='https://www.cs.wisc.edu/'>UW-Madison</BioLink>. Interested
-            in Software Engineering, AI,
-            and ML.
+            <BioWaveLink href='https://www.cs.wisc.edu/' text='UW-Madison' />
+            . Interested in Software Engineering, AI, and ML.
             <br />
             Also like watching{' '}
             <BioLink href={BIO_LINKS.films}>films</BioLink>, hiking, cycling, and{' '}

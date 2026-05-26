@@ -21,7 +21,7 @@
         --secondary-foreground: 0 0% 10%;
 
         --muted: 40 10% 94%;
-        --muted-foreground: 220 5% 40%;
+        --muted-foreground: 0 0% 18%;
 
         --accent: 220 25% 96%;
         --accent-foreground: 0 0% 10%;
@@ -303,6 +303,33 @@
 
     .text-shimmer-cognition:hover {
         background-position: 0 0;
+    }
+
+    .bio-wave-link {
+        border-bottom: 1px solid currentColor;
+        line-height: 1.15;
+        text-decoration: none;
+    }
+
+    .bio-wave-link:hover {
+        color: #c5050c;
+    }
+
+    .bio-wave-link:hover .bio-wave-letter {
+        animation-name: bio-wave-letter;
+        animation-duration: 0.8s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes bio-wave-letter {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-0.25em);
+        }
     }
 
     /* Avatar lightbox — site visible behind a light grey overlay */
