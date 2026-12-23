@@ -27,20 +27,15 @@ jobs:
 
             - run: npm ci
 
-            - name: Set base path
-              id: basepath
-              run: |
-                  if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
-                    echo "path=" >> "$GITHUB_OUTPUT"
-                  else
-                    echo "path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
-                  fi
+            - name: Read the configured Pages URL
+              id: pages
+              uses: actions/configure-pages@v6
 
             - name: Build static site
               run: npm run build
               env:
-                  BASE_PATH: ${{ steps.basepath.outputs.path }}
-                  NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.path }}
+                  BASE_PATH: ${{ steps.pages.outputs.base_path }}
+                  SITE_URL: ${{ steps.pages.outputs.base_url }}
 
             - uses: actions/upload-pages-artifact@v3
               with:

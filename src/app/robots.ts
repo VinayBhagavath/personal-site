@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
         rules: {
             userAgent: '*',
         },
-        sitemap: `${new URL(CONFIG.siteUrl).origin}/sitemap.xml`,
+        sitemap: `${CONFIG.siteUrl}/sitemap.xml`,
     }
 }

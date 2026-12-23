@@ -1,71 +1,20 @@
-# Personal Site
+# Vinayak Bhagavath
 
-A minimal personal portfolio built with Next.js 14, Tailwind CSS, and shadcn/ui.
+One-page personal site built with Next.js and exported to GitHub Pages.
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000).
 
-## Getting started
+## Editing
 
-```bash
-npm install
-npm run dev
-```
+- [Site data](src/config.tsx) holds links, work history, projects, and postcards. Put images in `public/images` and use `withBasePath` for local URLs.
+- [Introduction](src/components/header.tsx) and [homepage](src/app/page.tsx) contain the personal copy.
+- [Postcards](src/components/postcards.tsx) uses the first image as the cover. Keep image credits and alt text with each entry. Check both the portrait and landscape crops.
+- [Styles](src/app/globals.css) control the layout, colors, and typography.
 
-Open [http://localhost:3000](http://localhost:3000).
+## Deployment
 
-## Customize
+Pushes to main run the [Pages workflow](.github/workflows/deploy.yml). It reads the site's URL and base path from GitHub Pages and publishes the static export in `out/`.
 
-Edit `src/config.tsx` to update your name, bio, location, social links, work experience, projects, and blogs.
+- `BASE_PATH=/personal-site npm run build` builds for the [project URL](https://vinaybhagavath.github.io/personal-site/).
+- `SITE_URL=https://example.me npm run build` simulates a custom domain with the site at its root.
 
-## Publish to GitHub & deploy on GitHub Pages
-
-### 1. Create a GitHub repository
-
-1. Go to [github.com/new](https://github.com/new)
-2. Name it `personal-site` (or any name — your URL will be `https://<username>.github.io/<repo-name>/`)
-3. Do **not** initialize with a README (you already have one)
-4. Click **Create repository**
-
-### 2. Push your code
-
-From this folder in your terminal:
-
-```bash
-cd /Users/vinayb/Repos/personal-site
-
-git init
-git add .
-git commit -m "Initial commit: personal site"
-git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/personal-site.git
-git push -u origin main
-```
-
-Replace `<YOUR_USERNAME>` with your GitHub username (e.g. `VinayBhagavath`).
-
-### 3. Enable GitHub Pages
-
-1. On GitHub, open your repo → **Settings** → **Pages**
-2. Under **Build and deployment** → **Source**, choose **GitHub Actions**
-3. Push to `main` (or run the workflow manually under **Actions** → **Deploy to GitHub Pages** → **Run workflow**)
-
-After the workflow finishes (~1–2 min), your site will be live at:
-
-**https://\<username\>.github.io/personal-site/**
-
-### 4. Update your site URL in config
-
-In `src/config.tsx`, set `siteUrl` to your GitHub Pages URL:
-
-```ts
-siteUrl: 'https://vinaybhagavath.github.io/personal-site',
-```
-
-Commit and push again to redeploy.
-
-### Optional: root domain site (`username.github.io`)
-
-If you create a repo named **exactly** `yourusername.github.io`, the site is served at `https://yourusername.github.io/` (no `/personal-site` path). The deploy workflow handles this automatically.
-
-### Local dev vs production
-
-- `npm run dev` — normal local URLs (no base path)
-- `BASE_PATH=/personal-site npm run build` — matches GitHub Pages output in the `out/` folder
+To switch domains, [verify ownership](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), add the domain in [Pages settings](https://github.com/VinayBhagavath/personal-site/settings/pages), then [configure DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Rerun the workflow after the URL changes. Enable HTTPS when GitHub makes it available.

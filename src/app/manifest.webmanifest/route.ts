@@ -3,15 +3,15 @@ import { withBasePath } from '@/lib/paths'
 import { getInitials } from '@/lib/utils'
 import { MetadataRoute } from 'next'
 
-export default function manifest(): MetadataRoute.Manifest {
-    return {
+export function GET() {
+    const manifest: MetadataRoute.Manifest = {
         name: CONFIG.name,
         short_name: getInitials(CONFIG.name),
         description: CONFIG.descriptionRaw,
         start_url: withBasePath('/'),
         display: 'standalone',
-        background_color: '#0a0a0a',
-        theme_color: '#0a0a0a',
+        background_color: '#faf9f5',
+        theme_color: '#faf9f5',
         icons: [
             {
                 src: withBasePath('/icon.jpeg'),
@@ -20,4 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
             },
         ],
     }
+    return Response.json(manifest, {
+        headers: { 'Content-Type': 'application/manifest+json' },
+    })
 }

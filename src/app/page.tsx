@@ -1,22 +1,32 @@
 import Experience from '@/components/experience'
 import Header from '@/components/header'
+import Postcards from '@/components/postcards'
 import { CONFIG } from '@/config'
 
 export default function Home() {
     return (
-        <div className='flex flex-col gap-8'>
+        <main className="homepage">
             <Header />
-
-            <section className='animate-slide-from-down-and-fade-2 space-y-2 px-4'>
-                <h2 className='section-label text-xs font-medium uppercase tracking-wider'>
-                    About
-                </h2>
-                <p className='text-[15px] leading-relaxed text-muted-foreground/80'>
-                    {CONFIG.description}
+            <Postcards />
+            <Experience />
+            <section id="projects">
+                <h2>Projects</h2>
+                <ul>
+                    {CONFIG.projects.map(({ name, github, description }) => (
+                        <li key={name}>
+                            <a href={github}>{name}</a>
+                            <span>{description}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <section id="elsewhere">
+                <h2>Elsewhere</h2>
+                <p>
+                    I like cycling, hiking, and keeping a{' '}
+                    <a href="https://letterboxd.com/vinayb7/">film diary</a>.
                 </p>
             </section>
-
-            <Experience />
-        </div>
+        </main>
     )
 }
