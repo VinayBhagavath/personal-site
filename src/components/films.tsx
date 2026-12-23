@@ -6,7 +6,7 @@ export default function Films() {
         <section className="films" aria-label="Recent films">
             <h3>
                 <a href="https://letterboxd.com/vinayb7/films/diary/">
-                    Recently watched
+                    recently
                 </a>
             </h3>
             <div className="posters">
@@ -14,7 +14,7 @@ export default function Films() {
                     <a href={url} key={url} aria-label={`${title}, watched ${watched}${rating ? ', rated ' + rating + ' out of 5' : ''}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img loading="lazy" decoding="async" src={withBasePath(image)} alt="" width={180} height={270} />
-                        <span>{title}{rating ? ` · ${rating} ★` : ''}</span>
+                        <span>{title}{rating ? ` · ${rating}` : ''}</span>
                     </a>
                 ))}
             </div>

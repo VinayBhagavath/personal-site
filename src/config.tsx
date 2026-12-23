@@ -3,7 +3,7 @@ export const CONFIG = {
     location: 'Los Altos, CA',
     siteUrl: process.env.SITE_URL || 'https://vinaybhagavath.github.io/personal-site',
     descriptionRaw:
-        'Vinayak Bhagavath studies computer science and data science at UW–Madison and is interested in software engineering, applied AI, and machine learning research.',
+        'Vinayak Bhagavath studies computer science and data science at UW–Madison and is interested in software engineering, applied AI, and LLM research.',
     email: 'bhagavathvinay@gmail.com',
     socials: [
         { name: 'X', url: 'https://x.com/vinaybhagavath' },

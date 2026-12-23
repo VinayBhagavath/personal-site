@@ -19,8 +19,8 @@ body {
     min-height: 100svh;
 }
 
-::selection { background: #c6dcf4; color: #142439; }
-a::selection { background: #ffb8af; color: #241b20; }
+::selection { background: #cad4ef; color: #142439; }
+a::selection { background: #c2ddcc; color: #183c32; }
 a {
     color: inherit;
     text-decoration-color: #aaaab0;
@@ -40,7 +40,7 @@ button {
 @media (pointer: fine) {
     body { cursor: url('./pointer.svg') 2 2, auto; }
     p { cursor: text; }
-    a, button, summary { cursor: url('./hand.svg') 7 2, pointer; }
+    a, button { cursor: url('./hand.svg') 7 2, pointer; }
 }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 
@@ -57,16 +57,7 @@ button {
 h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.08; }
 h1 { font-size: clamp(2.5rem, 3.8vw, 3.1rem); letter-spacing: -.048em; }
 h2 { font-size: 1.5rem; letter-spacing: -.035em; }
-.location {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .1rem 1.15rem;
-    color: var(--muted);
-    font-size: .91rem;
-    margin-top: .15rem;
-}
-.location span:first-child { font: italic 1rem Georgia, serif; }
+.location { color: var(--muted); font-size: .91rem; margin-top: .15rem; }
 .bio { margin-block: 1rem .6rem; max-width: 32rem; text-wrap: pretty; }
 nav, .email, nav a { display: flex; align-items: center; }
 nav { flex-wrap: wrap; gap: .2rem 1.2rem; font-size: .91rem; }
@@ -100,6 +91,33 @@ nav a:hover { text-decoration: underline; }
     object-position: center;
     border-radius: 9px;
 }
+
+.portrait figure { margin: 0; }
+.portrait figcaption {
+    position: absolute;
+    left: .75rem;
+    bottom: .75rem;
+    color: #25282d;
+    background: #fffffff2;
+    border-radius: 4px;
+    padding: .22rem .45rem;
+    font-size: .75rem;
+}
+.portrait button {
+    position: absolute;
+    top: .4rem;
+    right: .4rem;
+    width: 44px;
+    height: 44px;
+    color: #25282d;
+}
+.portrait button svg {
+    box-sizing: content-box;
+    padding: 6px;
+    background: #fffffff2;
+    border-radius: 5px;
+}
+.portrait button:hover svg { background: white; color: var(--blue); }
 
 [role=tablist] { display: flex; gap: 1.45rem; margin-bottom: .9rem; }
 [role=tab] {
@@ -147,12 +165,6 @@ li p, .oss { flex-basis: 100%; color: #55555b; font-size: .94rem; text-wrap: pre
 
 nav > a:not(:first-child), [role=tab], h2, .films h3 { text-transform: lowercase; }
 #experience, #elsewhere { border-top: 1px solid #e2e3e6; padding-top: 1rem; }
-summary { width: fit-content; color: var(--blue); font-size: .875rem; padding-block: .35rem; }
-.maps { display: flex; gap: .8rem; margin-block: .5rem; }
-.maps a { flex: 1; font-size: .82rem; color: var(--muted); }
-#elsewhere .maps a { white-space: normal; }
-.maps img { display: block; width: 100%; height: auto; border-radius: 5px; margin-bottom: .35rem; }
-
 .films {
     display: flex;
     align-items: center;
@@ -234,6 +246,7 @@ footer img { display: block; width: 100%; height: auto; }
 @media (max-width: 800px) {
     .homepage {
         width: min(100% - 3rem, 32rem);
+        container-type: inline-size;
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.2rem;
         padding-block: 2.5rem;
@@ -241,19 +254,29 @@ footer img { display: block; width: 100%; height: auto; }
     }
     .portrait {
         grid-area: 1 / 1;
-        width: 22%;
+        width: min(22%, 96px);
         aspect-ratio: 4 / 5;
         margin: 0;
         justify-self: end;
         align-self: start;
     }
     .portrait img { border-radius: 6px; }
+    .portrait button { top: -.25rem; right: -.25rem; }
+    .portrait figcaption {
+        left: .2rem;
+        right: .2rem;
+        bottom: .2rem;
+        padding: .15rem .2rem;
+        font-size: .57rem;
+        line-height: 1.15;
+    }
     header { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 24%; }
     header h1 { font-size: clamp(1.7rem, 7.4vw, 2.6rem); }
-    .location { grid-column: 1; flex-direction: column; font-size: .83rem; }
-    .location span:first-child { font-size: 1rem; }
+    .identity { min-height: min(27.5cqw, 120px); }
+    .location { font-size: .83rem; }
+
     .bio, nav { grid-column: 1 / -1; }
-    .bio { margin-top: clamp(1.75rem, 8vw, 3.5rem); }
+    .bio { margin-top: 1rem; }
     .panels { min-height: 0; }
 }
 @media (max-width: 540px) {

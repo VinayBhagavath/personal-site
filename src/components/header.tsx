@@ -5,15 +5,14 @@ import Email from './email'
 export default function Header() {
     return (
         <header>
-            <h1>{CONFIG.name}</h1>
-            <p className="location">
-                <span>Vinayak · /vin-a-yak/</span>
-                <span>{CONFIG.location}</span>
-            </p>
+            <div className="identity">
+                <h1>{CONFIG.name}</h1>
+                <p className="location">{CONFIG.location}</p>
+            </div>
             <p className="bio">
                 I study CS and data science at{' '}
                 <a href="https://www.cs.wisc.edu/">UW–Madison</a>.
-                I’m interested in software engineering, applied AI, and ML research, especially LLMs.
+                I’m interested in software engineering, applied AI, and LLM research.
             </p>
             <nav aria-label="Contact and profiles">
                 {CONFIG.socials.map(({ name, url }) => (
