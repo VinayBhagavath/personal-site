@@ -55,24 +55,22 @@ export default function Experience() {
             <div className="panels">
                 <div id="panel-Work" role="tabpanel" aria-labelledby="work" hidden={selected !== 0}>
                     <ul>
-                        {CONFIG.work.map(({ company, link, role, year, description }) => (
+                        {CONFIG.work.map(({ company, link, role, year }) => (
                             <li key={company}>
                                 <a href={link}>{company}</a>
-                                <span>{role}</span>
                                 <time>{year}</time>
-                                <p>{description}</p>
+                                <p>{role}</p>
                             </li>
                         ))}
                     </ul>
                 </div>
                 <div id="panel-Research" role="tabpanel" aria-labelledby="research" hidden={selected !== 1}>
                     <ul>
-                        {CONFIG.research.map(({ lab, link, year, role, description }) => (
+                        {CONFIG.research.map(({ lab, link, year, role }) => (
                             <li key={lab}>
                                 <a href={link}>{lab}</a>
                                 <time>{year}</time>
                                 <p>{role}</p>
-                                <p>{description}</p>
                             </li>
                         ))}
                     </ul>
@@ -86,7 +84,18 @@ export default function Experience() {
                                 <p>{description}</p>
                             </li>
                         ))}
+                        <li className="research">
+                            <strong>Chart counterfactuals</strong>
+                            <span>In progress</span>
+                            <p>Can changing one table cell help pick better training examples for chart-reading models?</p>
+                        </li>
                     </ul>
+                    <p className="oss">
+                        Open source ·{' '}
+                        <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3AVinayBhagavath+is%3Amerged">NemoClaw</a>
+                        {' '}and{' '}
+                        <a href="https://github.com/omnigent-ai/omnigent/pull/5364">Omnigent</a>
+                    </p>
                 </div>
             </div>
         </section>

@@ -5,9 +5,10 @@ Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000
 
 ## Editing
 
-- [Site data](src/config.tsx) holds links, work history, projects, and postcards. Put images in `public/images` and use `withBasePath` for local URLs.
+- [Site data](src/config.tsx) holds links, work history, and projects. Put images in `public/images` and use `withBasePath` for local URLs.
 - [Introduction](src/components/header.tsx) and [homepage](src/app/page.tsx) contain the personal copy.
-- [Postcards](src/components/postcards.tsx) uses the first image as the cover. Keep image credits and alt text with each entry. Check both the portrait and landscape crops.
+- [Recently watched](src/components/films.tsx) reads a snapshot of the public Letterboxd diary. Run `node scripts/update-films.mjs` to refresh the six covers locally. Pages refreshes them on deployment and daily at 12:27 UTC. A failed scheduled refresh leaves the previous deployment online. Code pushes can fall back to the checked-in snapshot.
+- The footer links to [Mitchell Johnson](https://www.mitchelljohnson.com/). Its [mask](src/app/skyline.svg) follows the rooflines of the original painting.
 - [Styles](src/app/globals.css) control the layout, colors, and typography.
 
 ## Deployment

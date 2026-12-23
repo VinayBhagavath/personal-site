@@ -10,13 +10,13 @@ export function GET() {
         description: CONFIG.descriptionRaw,
         start_url: withBasePath('/'),
         display: 'standalone',
-        background_color: '#faf9f5',
-        theme_color: '#faf9f5',
+        background_color: '#fbf8f0',
+        theme_color: '#fbf8f0',
         icons: [
             {
-                src: withBasePath('/icon.jpeg'),
+                src: withBasePath('/v.svg'),
                 sizes: 'any',
-                type: 'image/jpeg',
+                type: 'image/svg+xml',
             },
         ],
     }

@@ -6,11 +6,15 @@ export default function Header() {
     return (
         <header>
             <h1>{CONFIG.name}</h1>
-            <p className="location">{CONFIG.location}</p>
+            <p className="location">
+                <span>Vinayak · /vin-a-yak/</span>
+                <span>{CONFIG.location}</span>
+            </p>
             <p className="bio">
                 I study computer science and data science at{' '}
                 <a href="https://www.cs.wisc.edu/">UW–Madison</a>.
-                In the lab, I teach robots to play soccer.
+                I’m interested in software engineering, applied AI, and machine
+                learning research, especially LLMs.
             </p>
             <nav aria-label="Contact and profiles">
                 {CONFIG.socials.map(({ name, url }) => (
