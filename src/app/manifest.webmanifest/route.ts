@@ -10,8 +10,8 @@ export function GET() {
         description: CONFIG.descriptionRaw,
         start_url: withBasePath('/'),
         display: 'standalone',
-        background_color: '#fbf8f0',
-        theme_color: '#fbf8f0',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
             {
                 src: withBasePath('/v.svg'),

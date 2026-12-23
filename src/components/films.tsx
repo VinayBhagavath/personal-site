@@ -5,11 +5,11 @@ import { withBasePath } from '@/lib/paths'
 export default function Films() {
     return (
         <section className="films" aria-label="Recent films">
-            <h2>
+            <h3>
                 <a href="https://letterboxd.com/vinayb7/films/diary/">
                     Recently watched
                 </a>
-            </h2>
+            </h3>
             <div className="posters">
                 {films.map(({ url, image, title, rating, watched }) => (
                     <a href={url} key={url} aria-label={`${title}, watched ${watched}${rating ? ', rated ' + rating + ' out of 5' : ''}`}>

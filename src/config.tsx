@@ -13,13 +13,13 @@ export const CONFIG = {
     work: [
         {
             company: 'Anduril Partners',
-            role: 'First SWE intern under the former CDO of Goldman Sachs Asset Management',
+            role: 'First SWE intern under Goldman Sachs Asset Management’s former CDO',
             link: 'https://www.andurilpartners.ai/',
             year: '2026',
         },
         {
             company: 'Keysight',
-            role: 'Semiconductor Infrastructure Solutions R&D',
+            role: 'SWE intern · Semiconductor Infrastructure Solutions R&D',
             link: 'https://www.keysight.com/us/en/home.html',
             year: '2023',
         },
