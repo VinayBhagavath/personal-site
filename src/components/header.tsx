@@ -1,5 +1,6 @@
 import { CONFIG } from '@/config'
 import { ArrowUpRight } from 'lucide-react'
+import Email from './email'
 
 export default function Header() {
     return (
@@ -17,6 +18,7 @@ export default function Header() {
                         {name}<ArrowUpRight aria-hidden size={14} />
                     </a>
                 ))}
+                <Email address={CONFIG.email} />
             </nav>
         </header>
     )
