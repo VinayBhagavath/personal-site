@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import films from '@/films.json'
 import { withBasePath } from '@/lib/paths'
 
@@ -13,7 +12,8 @@ export default function Films() {
             <div className="posters">
                 {films.map(({ url, image, title, rating, watched }) => (
                     <a href={url} key={url} aria-label={`${title}, watched ${watched}${rating ? ', rated ' + rating + ' out of 5' : ''}`}>
-                        <Image src={withBasePath(image)} alt="" width={180} height={270} />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img loading="lazy" decoding="async" src={withBasePath(image)} alt="" width={180} height={270} />
                         <span>{title}{rating ? ` · ${rating} ★` : ''}</span>
                     </a>
                 ))}

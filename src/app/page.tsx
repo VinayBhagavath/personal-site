@@ -2,7 +2,6 @@ import Bicycle from '@/components/bicycle'
 import Experience from '@/components/experience'
 import Films from '@/components/films'
 import Header from '@/components/header'
-import { CONFIG } from '@/config'
 import { withBasePath } from '@/lib/paths'
 
 // Static export serves pre-encoded AVIF variants directly from Pages.
@@ -20,11 +19,11 @@ export default function Home() {
                 <aside className="portrait">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={withBasePath('/images/vinayak-800.avif')}
-                        srcSet={variants('vinayak', [520, 800])}
-                        sizes="(max-width: 800px) 145px, 660px"
+                        src={withBasePath('/images/portrait-820.avif')}
+                        srcSet={variants('portrait', [240, 520, 820, 1080])}
+                        sizes="(max-width: 800px) 110px, 410px"
                         alt="Vinayak Bhagavath on Sand Hill Road"
-                        width={800} height={600} fetchPriority="high"
+                        width={820} height={1144} fetchPriority="high"
                     />
                 </aside>
                 <Experience />
@@ -39,9 +38,24 @@ export default function Home() {
                         I spend a lot of time wandering around{' '}
                         <a href="https://www.google.com/maps/@37.7749,-122.4194,12z">Google Maps</a>.
                     </p>
+                    <details>
+                        <summary>two favorite views</summary>
+                        <div className="maps">
+                            <a href="https://www.google.com/maps/@37.778,-122.397,15z/data=!3m1!1e3">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={withBasePath('/images/soma.avif')} loading="lazy" alt="" width="500" height="500" />
+                                SoMa, San Francisco
+                            </a>
+                            <a href="https://www.google.com/maps/@1.293,103.83,15z/data=!3m1!1e3">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={withBasePath('/images/river-valley.avif')} loading="lazy" alt="" width="500" height="500" />
+                                River Valley, Singapore
+                            </a>
+                        </div>
+                    </details>
                     <Films />
                     <p>
-                        feel free to <a href={`mailto:${CONFIG.email}`}>reach out</a>,
+                        feel free to reach out,
                         always looking for good convos!
                     </p>
                 </section>
@@ -51,9 +65,9 @@ export default function Home() {
                 <img
                     src={withBasePath('/images/bay-1600.avif')}
                     srcSet={variants('bay', [960, 1600, 2172])}
-                    sizes="(max-width: 680px) 680px, 100vw"
+                    sizes="(max-width: 940px) 90vw, 840px"
                     alt="Painted view across San Francisco Bay toward the city and Bay Bridge"
-                    width={2172} height={288}
+                    decoding="async" fetchPriority="low" width={2172} height={288}
                 />
             </footer>
         </>

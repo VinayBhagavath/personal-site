@@ -13,7 +13,7 @@ export const CONFIG = {
     work: [
         {
             company: 'Anduril Partners',
-            role: 'First SWE intern under Goldman Sachs Asset Management’s former CDO',
+            role: 'SWE intern · First intern under Goldman Sachs Asset Management’s former CDO',
             link: 'https://www.andurilpartners.ai/',
             year: '2026',
         },
