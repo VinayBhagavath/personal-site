@@ -2,7 +2,6 @@ import Bicycle from '@/components/bicycle'
 import Experience from '@/components/experience'
 import Films from '@/components/films'
 import Header from '@/components/header'
-import Portrait from '@/components/portrait'
 import { withBasePath } from '@/lib/paths'
 
 // Static export serves pre-encoded AVIF variants directly from Pages.
@@ -16,35 +15,38 @@ export default function Home() {
     return (
         <>
             <main className="homepage">
-                <Header />
-                <Portrait>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                        src={withBasePath('/images/portrait-420.avif')}
-                        srcSet={variants('portrait', [240, 300, 420, 520, 820, 1080])}
-                        sizes="(max-width: 800px) 96px, 410px"
-                        alt="Vinayak Bhagavath on Sand Hill Road"
-                        width={420} height={586} fetchPriority="high"
-                    />
-                </Portrait>
-                <Experience />
-                <section id="elsewhere">
-                    <div className="pastimes">
-                        <h2>Elsewhere</h2>
-                        <Bicycle />
-                    </div>
-                    <p>
-                        I like learning new things, cycling, hiking, and keeping a{' '}
-                        <a href="https://letterboxd.com/vinayb7/">film diary</a>.
-                        I spend a lot of time wandering around{' '}
-                        <a href="https://www.google.com/maps/@37.7749,-122.4194,12z">google maps</a>.
-                    </p>
-                    <Films />
-                    <p>
-                        feel free to reach out,
-                        always looking for good convos!
-                    </p>
-                </section>
+                <div className="main-column">
+                    <Header />
+                    <Experience />
+                </div>
+                <div className="side-column">
+                    <aside className="portrait">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={withBasePath('/images/portrait-420.avif')}
+                            srcSet={variants('portrait', [240, 300, 420, 520, 820, 1080])}
+                            sizes="(max-width: 800px) 96px, 410px"
+                            alt="Vinayak Bhagavath on Sand Hill Road"
+                            width={420} height={586} fetchPriority="high"
+                        />
+                    </aside>
+                    <section id="elsewhere">
+                        <div className="pastimes">
+                            <h2>Elsewhere</h2>
+                            <Bicycle />
+                        </div>
+                        <p>
+                            I cycle, hike, keep a{' '}
+                            <a href="https://letterboxd.com/vinayb7/">film diary</a>, and wander around{' '}
+                            <a href="https://www.google.com/maps/@37.7749,-122.4194,12z">google maps</a>.
+                        </p>
+                        <Films />
+                        <p>
+                            feel free to reach out,
+                            always looking for good convos!
+                        </p>
+                    </section>
+                </div>
             </main>
             <footer>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

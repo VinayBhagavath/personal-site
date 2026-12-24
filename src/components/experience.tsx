@@ -54,7 +54,7 @@ export default function Experience() {
                 ))}
             </div>
             <div className="panels">
-                <div id="panel-Work" role="tabpanel" aria-labelledby="work" aria-hidden={selected !== 0}>
+                <div id="panel-Work" role="tabpanel" aria-labelledby="work" aria-hidden={selected !== 0} tabIndex={selected === 0 ? 0 : -1}>
                     <ul>
                         {CONFIG.work.map(({ company, link, role, year, mark }) => (
                             <li key={company}>
@@ -69,7 +69,7 @@ export default function Experience() {
                         ))}
                     </ul>
                 </div>
-                <div id="panel-Research" role="tabpanel" aria-labelledby="research" aria-hidden={selected !== 1}>
+                <div id="panel-Research" role="tabpanel" aria-labelledby="research" aria-hidden={selected !== 1} tabIndex={selected === 1 ? 0 : -1}>
                     <ul>
                         {CONFIG.research.map(({ lab, link, year, role }) => (
                             <li key={lab}>
@@ -80,7 +80,7 @@ export default function Experience() {
                         ))}
                     </ul>
                 </div>
-                <div id="panel-Projects" role="tabpanel" aria-labelledby="projects" aria-hidden={selected !== 2}>
+                <div id="panel-Projects" role="tabpanel" aria-labelledby="projects" aria-hidden={selected !== 2} tabIndex={selected === 2 ? 0 : -1}>
                     <ul>
                         {CONFIG.projects.map(({ name, github, category, context, description }) => (
                             <li key={name} className={category}>
