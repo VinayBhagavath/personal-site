@@ -83,41 +83,39 @@ nav a:hover { text-decoration: underline; }
     position: relative;
     margin-block: .15rem;
 }
-.portrait img {
+.photo-stack { position: absolute; inset: 0; display: block; isolation: isolate; }
+.photo-card {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    inset: 0;
+    display: block;
+    overflow: hidden;
     border-radius: 9px;
+    box-shadow: 0 1px 7px #1112;
+    background: #edf0ec;
 }
-
-.portrait figure { margin: 0; }
-.portrait figcaption {
+.photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-card--portrait, [data-painting=true] .photo-card--painting { z-index: 2; transform: none; }
+.photo-card--painting, [data-painting=true] .photo-card--portrait {
+    z-index: 1;
+    transform: translate(3%, 3%) rotate(3deg);
+}
+.painting-credit {
     position: absolute;
-    left: .75rem;
-    bottom: .75rem;
-    color: #25282d;
-    background: #fffffff2;
+    left: .55rem;
+    bottom: .55rem;
+    padding: .22rem .4rem;
     border-radius: 4px;
-    padding: .22rem .45rem;
-    font-size: .75rem;
-}
-.portrait button {
-    position: absolute;
-    top: .4rem;
-    right: .4rem;
-    width: 44px;
-    height: 44px;
-    color: #25282d;
-}
-.portrait button svg {
-    box-sizing: content-box;
-    padding: 6px;
     background: #fffffff2;
-    border-radius: 5px;
+    color: #25282d;
+    text-align: left;
+    font: 400 .72rem/1.25 system-ui, sans-serif;
 }
-.portrait button:hover svg { background: white; color: var(--blue); }
+.brand-mark {
+    object-fit: contain;
+    vertical-align: -.12em;
+    margin-right: .28em;
+}
+.bio a { white-space: nowrap; }
 
 [role=tablist] { display: flex; gap: 1.45rem; margin-bottom: .9rem; }
 [role=tab] {
@@ -132,7 +130,9 @@ nav a:hover { text-decoration: underline; }
     text-underline-offset: .2em;
     color: var(--ink);
 }
-.panels { min-height: 7.25rem; }
+.panels { display: grid; }
+.panels > [role=tabpanel] { grid-area: 1 / 1; min-width: 0; }
+.panels > [aria-hidden=true] { visibility: hidden; }
 .panels li {
     display: flex;
     align-items: baseline;
@@ -218,6 +218,8 @@ nav > a:not(:first-child), [role=tab], h2, .films h3 { text-transform: lowercase
 footer { width: min(90%, 52.5rem); margin: 0 auto 1.5rem; }
 footer img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: no-preference) {
+    .photo-card { transition: transform .32s cubic-bezier(.22,.76,.25,1), z-index 0s .13s; }
+    .panels > [aria-hidden=false] { animation: reveal-panel .17s ease-out; }
     .posters img { transition: transform .22s ease; }
     .ride button { transition: left 1.4s cubic-bezier(.38,.03,.38,1); }
     .ride svg { transition: transform .15s 1.35s, translate .15s; }
@@ -235,7 +237,6 @@ footer img { display: block; width: 100%; height: auto; }
     .films { margin-block: .6rem 1.1rem; }
     .bio { margin-block: .55rem .4rem; }
     h1 { font-size: 2.65rem; }
-    .panels { min-height: 6.5rem; }
     li + li { margin-top: .5rem; }
     [role=tablist] { margin-bottom: .55rem; }
 }
@@ -260,16 +261,8 @@ footer img { display: block; width: 100%; height: auto; }
         justify-self: end;
         align-self: start;
     }
-    .portrait img { border-radius: 6px; }
-    .portrait button { top: -.25rem; right: -.25rem; }
-    .portrait figcaption {
-        left: .2rem;
-        right: .2rem;
-        bottom: .2rem;
-        padding: .15rem .2rem;
-        font-size: .57rem;
-        line-height: 1.15;
-    }
+    .photo-card { border-radius: 6px; }
+    .painting-credit { inset: auto .15rem .15rem; padding: .15rem; font-size: .53rem; }
     header { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 24%; }
     header h1 { font-size: clamp(1.7rem, 7.4vw, 2.6rem); }
     .identity { min-height: min(27.5cqw, 120px); }
@@ -277,7 +270,6 @@ footer img { display: block; width: 100%; height: auto; }
 
     .bio, nav { grid-column: 1 / -1; }
     .bio { margin-top: 1rem; }
-    .panels { min-height: 0; }
 }
 @media (max-width: 540px) {
     nav { font-size: .92rem; }
@@ -293,3 +285,5 @@ footer img { display: block; width: 100%; height: auto; }
     .homepage { width: calc(100% - 2rem); }
     [role=tab] { font-size: 1.35rem; }
 }
+
+@keyframes reveal-panel { from { opacity: .45; } to { opacity: 1; } }

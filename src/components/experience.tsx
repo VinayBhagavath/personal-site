@@ -1,6 +1,7 @@
 'use client'
 
 import { CONFIG } from '@/config'
+import { withBasePath } from '@/lib/paths'
 import { useEffect, useState } from 'react'
 
 const tabs = ['Work', 'Research', 'Projects']
@@ -53,18 +54,22 @@ export default function Experience() {
                 ))}
             </div>
             <div className="panels">
-                <div id="panel-Work" role="tabpanel" aria-labelledby="work" hidden={selected !== 0}>
+                <div id="panel-Work" role="tabpanel" aria-labelledby="work" aria-hidden={selected !== 0}>
                     <ul>
-                        {CONFIG.work.map(({ company, link, role, year }) => (
+                        {CONFIG.work.map(({ company, link, role, year, mark }) => (
                             <li key={company}>
-                                <a href={link}>{company}</a>
+                                <a href={link}>
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img className="brand-mark" src={withBasePath(mark)} alt="" width={15} height={15} />
+                                    {company}
+                                </a>
                                 <time>{year}</time>
                                 <p>{role}</p>
                             </li>
                         ))}
                     </ul>
                 </div>
-                <div id="panel-Research" role="tabpanel" aria-labelledby="research" hidden={selected !== 1}>
+                <div id="panel-Research" role="tabpanel" aria-labelledby="research" aria-hidden={selected !== 1}>
                     <ul>
                         {CONFIG.research.map(({ lab, link, year, role }) => (
                             <li key={lab}>
@@ -75,7 +80,7 @@ export default function Experience() {
                         ))}
                     </ul>
                 </div>
-                <div id="panel-Projects" role="tabpanel" aria-labelledby="projects" hidden={selected !== 2}>
+                <div id="panel-Projects" role="tabpanel" aria-labelledby="projects" aria-hidden={selected !== 2}>
                     <ul>
                         {CONFIG.projects.map(({ name, github, category, context, description }) => (
                             <li key={name} className={category}>

@@ -51,7 +51,7 @@ try {
     if (!films.length) throw new Error('No diary entries with posters')
     const posters = await Promise.all(films.map(async ({ poster }) => {
         const bytes = await (await download(poster)).arrayBuffer()
-        return sharp(Buffer.from(bytes)).resize(180, 270).webp({ quality: 78 }).toBuffer()
+        return sharp(Buffer.from(bytes)).resize(150, 225).webp({ quality: 74 }).toBuffer()
     }))
     const paths = posters.map(bytes => {
         const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)

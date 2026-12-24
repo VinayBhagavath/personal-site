@@ -1,88 +1,91 @@
-// Render a North Beach color study at build-independent, retina resolution.
+// An original cut-paper study of Rosewood Sand Hill's ranch roofs and gardens.
 import sharp from 'sharp'
 
-let seed = 91
+let seed = 48
 function random() {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
     return seed / 4294967296
 }
 
-const marks = []
-function shape(points, color) {
-    marks.push(`<polygon points="${points}" fill="${color}"/>`)
+const shapes = []
+function path(d, fill, extra = '') {
+    shapes.push(`<path d="${d}" fill="${fill}" ${extra}/>`)
 }
 
-function building({ x, y, width, height, front, side, roof, glass, columns, rows }) {
-    const depth = Math.min(width * .28, 24)
-    const base = y + height
-    shape(`${x},${y} ${x + width},${y - 4} ${x + width},${base} ${x},${base + 5}`, front)
-    shape(`${x + width},${y - 4} ${x + width + depth},${y - 14} ${x + width + depth},${base - 10} ${x + width},${base}`, side)
-    shape(`${x},${y} ${x + depth},${y - 11} ${x + width + depth},${y - 14} ${x + width},${y - 4}`, roof)
-    const dx = width / columns
-    const dy = Math.min(22, (height - 10) / rows)
-    for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-            const left = x + dx * (column + .23)
-            const top = y + 8 + row * dy - column * .7 + random() * 1.4
-            const w = dx * (.44 + random() * .13)
-            shape(`${left},${top} ${left + w},${top - 1} ${left + w - .6},${top + dy * .55} ${left + .5},${top + dy * .58}`,
-                random() < .18 ? roof : glass)
-        }
+path('M0 0H600V840H0Z', '#85b5cf')
+for (let i = 0; i < 80; i++) {
+    const x = random() * 750 - 80
+    const y = random() * 465
+    const length = 15 + random() * 165
+    path(`M${x} ${y}l${length} ${-length * .25}q${-length * .47} ${length * .16} ${-length} ${length * .25}Z`,
+        i % 3 ? '#d4e8ed' : '#649bb9', 'opacity=".33"')
+}
+path('M-8 172C27 158 42 173 59 147C79 123 112 128 133 147C160 109 200 108 226 141C250 136 271 147 267 170C305 158 323 177 308 197C267 219 197 215 157 230C108 252 63 242 -8 269Z', '#fbf1dc')
+path('M316 123C332 99 359 94 391 96C387 66 417 38 449 34C470 8 516 1 542 21C565 -1 595 -10 608 2V116C557 116 511 137 470 126C420 156 356 151 316 133Z', '#fff5e0')
+path('M0 396Q54 352 90 354Q132 369 172 333Q218 305 271 352Q290 358 324 331Q391 281 465 325Q527 303 600 275V565H0Z', '#648c89')
+path('M0 427Q81 382 131 401Q184 419 236 387Q318 343 388 385Q461 410 526 355Q563 334 600 339V590H0Z', '#789667')
+path('M0 469Q59 430 126 438Q196 445 250 411Q329 393 377 418Q473 456 600 384V674H0Z', '#a2aa62')
+
+// The garden wing, with low tiled roofs, warm stucco and deep green doors.
+path('M26 474L205 466L237 507L22 520Z', '#ae4d39')
+path('M30 511L209 502V612L30 618Z', '#f5dca7')
+path('M359 464L561 436L606 480L374 508Z', '#c2573f')
+path('M375 497L600 470V606L375 626Z', '#f9dfaa')
+path('M151 493L277 403L414 462L445 505L270 509L146 534Z', '#ac4835')
+path('M151 493L277 403L269 506L146 534Z', '#db7854')
+path('M154 527L273 479L444 502V628L154 651Z', '#f9e5b8')
+path('M273 479L444 502V628L274 638Z', '#d9ba8b')
+path('M148 524L273 471L452 499L449 506L273 481L149 533Z', '#693f36')
+for (let i = 0; i < 8; i++) {
+    const y = i * 3.9
+    path(`M${155 + i * 5} ${502 - i * 7}l${68 - i * 6} ${-28 + i}m${199 - i * 17} ${19 + y / 2}l62 -5`,
+        'none', 'stroke="#f2a579" stroke-width="1.8" opacity=".76"')
+}
+for (const [x,y,w,h] of [[52,539,25,48],[88,536,25,48],[124,532,22,48],[179,550,32,56],
+    [225,525,37,100],[290,516,44,105],[352,525,37,86],[405,531,25,80],[468,514,30,72],[519,507,28,67],[565,501,24,66]]) {
+    path(`M${x} ${y+h}v${-h+13}q${w/2} -26 ${w} 0v${h-13}Z`, '#344e50')
+    path(`M${x+w*.48} ${y+4}v${h-4}m${-w*.48} ${-h*.45}h${w}`, 'none', 'stroke="#c99971" stroke-width="2.5"')
+}
+path('M0 647Q145 635 273 628Q413 593 600 608V840H0Z', '#506f40')
+path('M192 840Q305 730 302 638L345 631Q349 717 450 840Z', '#dfbb8b')
+path('M223 840Q312 733 315 658L326 656Q335 750 378 840Z', '#f0d5a7')
+
+function shrub(x, y, w, h, color) {
+    path(`M${x-w} ${y}q${-w*.17} ${-h*.61} ${w*.46} ${-h*.67}q${w*.37} ${-h*.65} ${w*.92} ${-h*.27}q${w*.62} ${-h*.07} ${w*.61} ${h*.48}q${w*.31} ${h*.28} ${-w*.1} ${h*.47}Z`, color)
+    path(`M${x} ${y}l${-w*.43} ${-h*.51}m${w*.43} ${h*.51}l${w*.15} ${-h*.63}m${-w*.15} ${h*.63}l${w*.51} ${-h*.36}`,
+        'none', 'stroke="#203e30" opacity=".38" stroke-width="2"')
+}
+
+for (const [x,y,w,h] of [[44,566,15,156],[71,579,14,169],[541,567,14,175],[566,574,17,196]]) {
+    path(`M${x} ${y-h}Q${x-w*1.7} ${y-h*.58} ${x-w} ${y}H${x+w}Q${x+w*1.5} ${y-h*.43} ${x} ${y-h}Z`, '#365d49')
+    path(`M${x} ${y+4}q${-w*.3} ${-h*.5} 0 ${-h*.82}`, 'none', 'stroke="#779459" opacity=".7" stroke-width="3"')
+}
+
+const colors = ['#ee967d','#b9524b','#eccc66','#b4b868','#748c4e','#345c43']
+for (let row = 0; row < 3; row++) {
+    for (let x = -16; x < 629; x += 35 + random() * 15) {
+        if (x > 257 - row * 25 && x < 362 + row * 35) continue
+        shrub(x, 668 + row * 67 + random() * 32, 24 + random() * 29,
+            24 + row * 10 + random() * 22, colors[Math.floor(random() * colors.length)])
     }
 }
-
-shape('0,0 600,0 600,900 0,900', '#a7c8dc')
-shape('0,96 116,88 174,97 230,85 310,96 368,90 460,99 600,80 600,124 479,131 423,121 340,133 252,122 112,132 0,120', '#bad4e1')
-shape('0,211 79,210 165,201 239,212 352,195 500,203 600,185 600,227 445,238 313,225 126,241 0,235', '#c5d9e2')
-shape('0,447 67,406 137,405 183,376 234,398 293,372 370,402 436,370 512,390 600,354 600,900 0,900', '#7f9299')
-
-const palettes = [
-    ['#ebd4a4', '#a79274', '#f2e4c9', '#454e68'],
-    ['#8aaab5', '#637e91', '#b0c5c9', '#365774'],
-    ['#bd6d5a', '#894e50', '#db9680', '#633c47'],
-    ['#d3d2bb', '#909486', '#e8dfcf', '#465e63'],
-    ['#b7bb92', '#717e69', '#d7d4aa', '#4a6257'],
-]
-for (let x = -15; x < 600; x += 40) {
-    const [front, side, roof, glass] = palettes[Math.floor(random() * palettes.length)]
-    const y = 375 + random() * 115
-    building({ x, y, width: 32 + random() * 15, height: 246, front, side, roof, glass, columns: 4, rows: 13 })
+for (let i = 0; i < 300; i++) {
+    const x = random() * 600
+    const y = 708 + random() * 132
+    if (x > 240 && x < 413) continue
+    const h = 4 + random() * 25
+    path(`M${x} ${y}q-2 ${-h*.61} ${random()*18-9} ${-h}l3 1Z`, i % 3 ? '#d9b557' : '#e89178')
 }
 
-// Transamerica Pyramid and the lit facade on its western side.
-shape('263,569 316,203 367,564', '#ded8c6')
-shape('316,203 367,564 344,560', '#7796a3')
-shape('270,561 316,226 328,561', '#f0dfad')
-for (let row = 0; row < 31; row++) {
-    const y = 292 + row * 8.6
-    const spread = (y - 203) * .13
-    shape(`${316 - spread},${y} ${316 + spread * .56},${y - 1} ${316 + spread * .57},${y + 1} ${316 - spread - .4},${y + 2}`, '#9a8a78')
-}
-
-for (const [x, y, width, height, palette, columns, rows] of [
-    [-18, 544, 112, 256, 1, 7, 14], [93, 510, 72, 273, 3, 5, 13],
-    [172, 562, 78, 187, 0, 5, 9], [262, 570, 107, 167, 4, 6, 8],
-    [383, 493, 90, 232, 2, 6, 12], [487, 546, 107, 199, 3, 7, 10],
-    [-12, 708, 151, 192, 0, 7, 8], [141, 753, 100, 165, 2, 5, 7],
-    [431, 714, 115, 200, 1, 6, 9], [542, 666, 82, 246, 0, 5, 13],
-]) {
-    const [front, side, roof, glass] = palettes[palette]
-    building({ x, y, width, height, front, side, roof, glass, columns, rows })
-}
-
-shape('238,900 304,746 355,715 301,900', '#b1a89d')
-shape('301,900 355,715 446,900', '#d7bc9a')
-shape('325,822 344,784 349,780 337,823', '#f3ddae')
-shape('276,900 308,824 314,821 288,900', '#efe1c6')
-
-// Sparse dry-brush flecks at different scales.
-for (let i = 0; i < 26000; i++) {
+for (let i = 0; i < 22000; i++) {
     const x = (random() * 600).toFixed(1)
-    const y = (random() * 900).toFixed(1)
-    const width = (.45 + random() ** 3 * 7).toFixed(1)
-    const height = (.25 + random() * 1.1).toFixed(1)
-    marks.push(`<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${random() < .55 ? '#fff0ce' : '#374d6a'}" opacity=".13"/>`)
+    const y = (random() * 840).toFixed(1)
+    path(`M${x} ${y}h${(.28 + random() ** 2 * 2.6).toFixed(1)}v.6h-2Z`,
+        i % 2 ? '#fff7db' : '#393c4b', 'opacity=".15"')
 }
 
-const artwork = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 600 900">${marks.join('')}</svg>`
-await sharp(Buffer.from(artwork)).avif({ quality: 53, effort: 6 }).toFile('public/images/north-beach.avif')
+const drawing = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1176" viewBox="0 0 600 840">${shapes.join('')}</svg>`)
+for (const width of [240, 440, 840]) {
+    await sharp(drawing).resize(width).avif({ quality: 50, effort: 5 })
+        .toFile(`public/images/sand-hill-${width}.avif`)
+}

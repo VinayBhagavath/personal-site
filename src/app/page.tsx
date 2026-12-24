@@ -20,11 +20,11 @@ export default function Home() {
                 <Portrait>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={withBasePath('/images/portrait-820.avif')}
-                        srcSet={variants('portrait', [240, 520, 820, 1080])}
-                        sizes="(max-width: 800px) 110px, 410px"
+                        src={withBasePath('/images/portrait-420.avif')}
+                        srcSet={variants('portrait', [240, 300, 420, 520, 820, 1080])}
+                        sizes="(max-width: 800px) 96px, 410px"
                         alt="Vinayak Bhagavath on Sand Hill Road"
-                        width={820} height={1144} fetchPriority="high"
+                        width={420} height={586} fetchPriority="high"
                     />
                 </Portrait>
                 <Experience />
