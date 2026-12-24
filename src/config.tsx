@@ -6,7 +6,7 @@ export const CONFIG = {
         'Vinayak Bhagavath studies computer science and data science at UW–Madison and is interested in software engineering, applied AI, and LLM research.',
     email: 'bhagavathvinay@gmail.com',
     socials: [
-        { name: 'X', url: 'https://x.com/vinaybhagvath' },
+        { name: 'X', url: 'https://x.com/vinaybhagavath' },
         { name: 'GitHub', url: 'https://github.com/VinayBhagavath' },
         { name: 'LinkedIn', url: 'https://www.linkedin.com/in/vinaybhagavath/' },
     ],
