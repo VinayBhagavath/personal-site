@@ -20,3 +20,5 @@ Pushes to main run the [Pages workflow](.github/workflows/deploy.yml). It reads 
 - `SITE_URL=https://example.me npm run build` simulates a custom domain with the site at its root.
 
 To switch domains, [verify ownership](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), add the domain in [Pages settings](https://github.com/VinayBhagavath/personal-site/settings/pages), then [configure DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Rerun the workflow after the URL changes. Enable HTTPS when GitHub makes it available.
+
+The small hover map uses geographic data from [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/), and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

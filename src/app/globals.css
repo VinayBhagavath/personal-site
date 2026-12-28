@@ -57,17 +57,14 @@ button {
 h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.08; }
 h1 { font-size: clamp(2.5rem, 3.8vw, 3.1rem); letter-spacing: -.048em; }
 h2 { font-size: 1.5rem; letter-spacing: -.035em; }
-.location { color: var(--muted); font-size: .91rem; margin-top: .15rem; }
-.location { position: relative; width: fit-content; }
-.location button {
-    display: block;
-    font: inherit;
-    line-height: inherit;
-    text-align: left;
-    text-decoration: underline dotted #a4a8a6;
-    text-underline-offset: .22em;
+.location {
+    position: relative;
+    width: fit-content;
+    margin-top: .15rem;
+    color: var(--muted);
+    font-size: .91rem;
 }
-.location button:hover { color: var(--blue); }
+.location-label { display: block; }
 .location-map {
     position: absolute;
     top: calc(100% + .35rem);
@@ -81,14 +78,7 @@ h2 { font-size: 1.5rem; letter-spacing: -.035em; }
     transform: translateY(-.35rem) scale(.16, .08);
     transform-origin: 2.1rem top;
 }
-.location-map[aria-hidden=false] {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-}
-.location-map[data-pinned=true] { pointer-events: auto; }
 .map-surface {
-    position: relative;
     height: 100%;
     overflow: hidden;
     padding: 3px;
@@ -96,38 +86,35 @@ h2 { font-size: 1.5rem; letter-spacing: -.035em; }
     background: #dbe9df;
     box-shadow: 0 0 0 1px #252d3917, 0 8px 24px #252d3924;
 }
-.location-map[aria-hidden=false] .map-surface { border-radius: 16px; }
-.map-surface img { display: block; width: 100%; height: auto; border-radius: 13px; opacity: 0; }
+.map-surface img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 13px;
+    opacity: 0;
+}
 .location-map[data-ready=true] img { opacity: 1; }
-.map-credit {
-    position: absolute;
-    top: .45rem;
-    right: .45rem;
-    border-radius: 10px;
-    background: #fffffff0;
-    color: #405c54;
-    font-size: .7rem;
-}
-.map-credit summary {
-    display: grid;
-    width: 1.35rem;
-    height: 1.35rem;
-    margin-left: auto;
-    place-items: center;
-    list-style: none;
-    cursor: pointer;
-    font-weight: 650;
-}
-.map-credit summary::-webkit-details-marker { display: none; }
-.map-credit a { display: block; padding: .15rem .45rem; }
-.map-credit a:last-child { padding-bottom: .35rem; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .location-map {
-        transition: transform 135ms cubic-bezier(.5,0,.7,.6), opacity 130ms ease-in, visibility 135ms;
+@media (hover: hover) and (pointer: fine) {
+    .location-label {
+        text-decoration: underline dotted #a4a8a6;
+        text-underline-offset: .22em;
     }
-    .location-map[aria-hidden=false] {
+    .location-label:hover { color: var(--blue); }
+    .location-label:hover + .location-map {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+    .location-label:hover + .location-map .map-surface { border-radius: 16px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .location-map {
+        transition: transform 135ms ease-in, opacity 130ms ease-in, visibility 135ms;
+    }
+    .location-label:hover + .location-map {
         transition: transform 220ms cubic-bezier(.18,.85,.26,1.12), opacity 80ms ease-out;
+        transition-delay: 45ms;
     }
     .map-surface { transition: border-radius 170ms ease-out; }
     .map-surface img { transition: opacity 95ms ease-out; }
@@ -275,8 +262,16 @@ nav > a:not(:first-child), [role=tab], h2, .films h3 { text-transform: lowercase
     .posters a:hover span { opacity: 1; }
 }
 
-footer { width: min(90%, 52.5rem); margin: 0 auto 1.5rem; }
+footer {
+    width: min(90%, 52.5rem);
+    margin: 0 auto 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(.35rem, 1vw, .75rem);
+    align-items: end;
+}
 footer img { display: block; width: 100%; height: auto; }
+footer .om-signature { width: clamp(17px, 2.4vw, 24px); }
 @media (prefers-reduced-motion: no-preference) {
     .panels > [aria-hidden=false] { animation: reveal-panel .17s ease-out; }
     .posters img { transition: transform .22s ease; }

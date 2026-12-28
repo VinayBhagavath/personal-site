@@ -57,6 +57,16 @@ export default function Home() {
                     alt="Painted view across San Francisco Bay toward the city and Bay Bridge"
                     decoding="async" fetchPriority="low" width={2172} height={288}
                 />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    className="om-signature"
+                    src={withBasePath('/images/om-signature.svg')}
+                    alt="Om"
+                    width={112}
+                    height={104}
+                    loading="lazy"
+                    decoding="async"
+                />
             </footer>
         </>
     )
