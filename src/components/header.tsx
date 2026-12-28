@@ -2,13 +2,14 @@ import { CONFIG } from '@/config'
 import { withBasePath } from '@/lib/paths'
 import { ArrowUpRight } from 'lucide-react'
 import Email from './email'
+import Location from './location'
 
 export default function Header() {
     return (
         <header>
             <div className="identity">
                 <h1>{CONFIG.name}</h1>
-                <p className="location">{CONFIG.location}</p>
+                <Location label={CONFIG.location} />
             </div>
             <p className="bio">
                 I study CS and data science at{' '}
