@@ -186,9 +186,11 @@ nav > a:not(:first-child), [role=tab], h2, .films h3 { text-transform: lowercase
     white-space: nowrap;
     pointer-events: none;
 }
-.posters a:hover, .posters:not(:has(a:hover)) a:focus { z-index: 7; }
-.posters a:hover img, .posters:not(:has(a:hover)) a:focus img { transform: translateY(-7px) scale(1.12); }
-.posters a:hover span, .posters:not(:has(a:hover)) a:focus span { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+    .posters a:hover { z-index: 7; }
+    .posters a:hover img { transform: translateY(-7px) scale(1.12); }
+    .posters a:hover span { opacity: 1; }
+}
 
 footer { width: min(90%, 52.5rem); margin: 0 auto 1.5rem; }
 footer img { display: block; width: 100%; height: auto; }
@@ -250,16 +252,6 @@ footer img { display: block; width: 100%; height: auto; }
     .bio { margin-top: 1rem; }
     .films { margin-block: .75rem 1.05rem; }
 }
-@media (max-width: 540px) {
-    nav { font-size: .92rem; }
-    .email { flex-basis: 100%; }
-    .email [role=status] { left: 0; }
-    li span { font-size: .8rem; }
-    [role=tablist] { gap: 1.1rem; }
-    .films { gap: .85rem; }
-    .posters { width: min(52%, 12rem); }
-    .films h3 { font-size: .92rem; }
-}
 @media (max-width: 370px) {
     .homepage { width: calc(100% - 2rem); }
     [role=tab] { font-size: 1.35rem; }
@@ -303,7 +295,41 @@ footer img { display: block; width: 100%; height: auto; }
     .homepage { padding-block: .8rem .55rem; }
     #elsewhere p { font-size: .92rem; }
     footer { width: min(86%, 23rem); margin-bottom: .55rem; }
-    nav { column-gap: .48rem; font-size: .82rem; }
-    nav .email { flex-basis: auto; }
-    nav .email button { width: 1.35rem; }
+}
+
+
+@media (max-width: 600px) {
+    .homepage { row-gap: 1.3rem; padding-block: 1.5rem 1rem; }
+    header { grid-template-columns: minmax(0, 1fr) 4.75rem; align-items: center; }
+    header h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+    .identity { min-height: 3.75rem; align-content: center; }
+    .portrait { width: 3.75rem; }
+    .bio { margin-block: .9rem .65rem; line-height: 1.58; }
+    nav { gap: 0 1.05rem; font-size: .875rem; color: var(--muted); }
+    nav > a svg { display: none; }
+    nav a, .email button { min-height: 2.5rem; }
+    .email { flex-basis: 100%; }
+    .email [role=status] { left: 0; }
+
+    #experience, #elsewhere { padding-top: .9rem; }
+    [role=tablist] { gap: 1.25rem; margin-bottom: .65rem; }
+    [role=tab] { min-height: 2.5rem; }
+    .panels { display: block; }
+    .panels > [role=tabpanel] { max-height: none; overflow: visible; }
+    .panels > [aria-hidden=true] { display: none; }
+    .panels li + li { margin-top: .85rem; }
+    .panels li p { line-height: 1.48; }
+    #panel-Projects ul { display: block; }
+    #panel-Projects li + li { margin-top: .85rem; }
+    #panel-Projects li p { font-size: .94rem; }
+
+    .films { gap: .85rem; margin-block: .85rem 1rem; }
+    .films h3 { font-size: .85rem; }
+    .posters { width: min(75%, 13rem); gap: .25rem; }
+    .posters a, .posters a:first-child { flex: 1 1 0; }
+    .posters img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; transform: none; }
+}
+
+@media (max-width: 600px) and (hover: hover) and (pointer: fine) {
+    .posters a:hover img { transform: translateY(-4px) scale(1.05); }
 }
