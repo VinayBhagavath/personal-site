@@ -69,10 +69,10 @@ export default function Location({ label }: { label: string }) {
                 <div className="location-map" id={id} data-ready={ready}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={withBasePath('/images/los-altos-map.avif')}
+                        src={withBasePath('/images/los-altos-map.svg')}
                         alt="Los Altos sits on the southern San Francisco Peninsula, between San Francisco and San Jose."
-                        width={480}
-                        height={480}
+                        width={240}
+                        height={240}
                         decoding="async"
                         onLoad={() => setReady(true)}
                     />

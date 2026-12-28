@@ -15,7 +15,7 @@ export default function Header() {
                 I study CS and data science at{' '}
                 <a href="https://www.cs.wisc.edu/">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="brand-mark" src={withBasePath('/images/marks/wisconsin.png')} alt="" width={14} height={14} />
+                    <img className="brand-mark school-crest" src={withBasePath('/images/marks/wisconsin.svg')} alt="" width={11} height={17} />
                     UW–Madison
                 </a>.
                 I’m interested in software engineering, applied AI, and LLM research.

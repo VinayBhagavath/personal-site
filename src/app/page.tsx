@@ -25,7 +25,7 @@ export default function Home() {
                         <img
                             src={withBasePath('/images/portrait-420.avif')}
                             srcSet={variants('portrait', [240, 300, 420, 520, 820, 1080])}
-                            sizes="(max-width: 800px) 96px, 410px"
+                            sizes="(max-width: 600px) and (max-height: 720px) 48px, (max-width: 600px) 60px, (max-width: 800px) 96px, 410px"
                             alt="Vinayak Bhagavath on Sand Hill Road"
                             width={420} height={586} fetchPriority="high"
                         />

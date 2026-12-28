@@ -161,6 +161,7 @@ nav a:hover { text-decoration: underline; }
     vertical-align: -.12em;
     margin-right: .28em;
 }
+.school-crest { vertical-align: -.2em; }
 .bio a { white-space: nowrap; }
 
 [role=tablist] { display: flex; gap: 1.45rem; margin-bottom: .9rem; }
