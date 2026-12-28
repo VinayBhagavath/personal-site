@@ -52,8 +52,8 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     src={withBasePath('/images/bay-1600.avif')}
-                    srcSet={variants('bay', [960, 1600, 2172])}
-                    sizes="(max-width: 940px) 90vw, 840px"
+                    srcSet={variants('bay', [480, 640, 960, 1600, 2172])}
+                    sizes="(max-width: 600px) and (max-height: 720px) min(86vw, 304px), (max-width: 800px) 90vw, (max-height: 750px) 608px, (max-width: 940px) 90vw, 840px"
                     alt="Painted view across San Francisco Bay toward the city and Bay Bridge"
                     decoding="async" fetchPriority="low" width={2172} height={288}
                 />
