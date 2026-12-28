@@ -2,6 +2,7 @@ import Bicycle from '@/components/bicycle'
 import Experience from '@/components/experience'
 import Films from '@/components/films'
 import Header from '@/components/header'
+import LinkWarmup from '@/components/link-warmup'
 import { withBasePath } from '@/lib/paths'
 
 // Static export serves pre-encoded AVIF variants directly from Pages.
@@ -14,6 +15,7 @@ function variants(name: string, widths: number[]) {
 export default function Home() {
     return (
         <>
+            <LinkWarmup />
             <main className="homepage">
                 <div className="main-column">
                     <Header />
@@ -24,7 +26,7 @@ export default function Home() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src={withBasePath('/images/portrait-420.avif')}
-                            srcSet={variants('portrait', [240, 300, 420, 520, 820, 1080])}
+                            srcSet={variants('portrait', [180, 240, 300, 420, 520, 820, 1080])}
                             sizes="(max-width: 600px) and (max-height: 720px) 48px, (max-width: 600px) 60px, (max-width: 800px) 96px, 410px"
                             alt="Vinayak Bhagavath on Sand Hill Road"
                             width={420} height={586} fetchPriority="high"
@@ -53,7 +55,7 @@ export default function Home() {
                 <img
                     src={withBasePath('/images/bay-1600.avif')}
                     srcSet={variants('bay', [480, 640, 960, 1600, 2172])}
-                    sizes="(max-width: 600px) and (max-height: 720px) min(86vw, 304px), (max-width: 800px) 90vw, (max-height: 750px) 608px, (max-width: 940px) 90vw, 840px"
+                    sizes="(max-width: 600px) and (max-height: 720px) min(84vw, 304px), (max-width: 600px) 84vw, (max-width: 800px) 90vw, (max-height: 750px) 608px, (max-width: 940px) 90vw, 840px"
                     alt="Painted view across San Francisco Bay toward the city and Bay Bridge"
                     decoding="async" fetchPriority="low" width={2172} height={288}
                 />

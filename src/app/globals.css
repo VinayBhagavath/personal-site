@@ -17,6 +17,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
+    position: relative;
 }
 
 ::selection { background: #cad4ef; color: #142439; }
@@ -265,13 +266,15 @@ nav > a:not(:first-child), [role=tab], h2, .films h3 { text-transform: lowercase
 footer {
     width: min(90%, 52.5rem);
     margin: 0 auto 1.5rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(.35rem, 1vw, .75rem);
-    align-items: end;
 }
 footer img { display: block; width: 100%; height: auto; }
-footer .om-signature { width: clamp(17px, 2.4vw, 24px); }
+footer .om-signature {
+    position: absolute;
+    inset-inline-end: max(.5rem, env(safe-area-inset-right));
+    inset-block-end: max(.45rem, env(safe-area-inset-bottom));
+    width: clamp(17px, 2.4vw, 24px);
+    pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
     .panels > [aria-hidden=false] { animation: reveal-panel .17s ease-out; }
     .posters img { transition: transform .22s ease; }
@@ -378,6 +381,7 @@ footer .om-signature { width: clamp(17px, 2.4vw, 24px); }
 
 @media (max-width: 600px) {
     .homepage { row-gap: 1.05rem; padding-block: 1.25rem .75rem; }
+    footer { width: 84%; }
     header { grid-template-columns: minmax(0, 1fr) 4.75rem; align-items: center; }
     header h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
     .identity { min-height: 3.75rem; align-content: center; }
